@@ -26,6 +26,21 @@ Piece 2 (auto-apply on recruit from the Character Pool) is intentionally out of 
 
 - Duplicate names: last write wins (you manage collisions)
 
+## Canonical modding guide
+
+Use the community wiki as the source of truth for SDK setup, ModBuddy quirks, events/listeners, logging, and troubleshooting:
+
+**[r/xcom2mods WOTC Modding Wiki](https://www.reddit.com/r/xcom2mods/wiki/index/)**
+
+Most relevant sections for this project:
+
+- **ModBuddy + SDK** — First Time Setup, Creating Your First Mod, Known Issues
+- **Testing & Debugging** — Logs and Redscreens, Debug Mode
+- **Scripting** — Events and Listeners, Configuration Files and Variables, Good Coding Practices
+- **Resources** — Commonly Used Folders, Console Commands, Launch Arguments
+
+If something in this README disagrees with the wiki, prefer the wiki.
+
 ## What you need
 
 | Tool | Why |
@@ -37,6 +52,8 @@ Piece 2 (auto-apply on recruit from the Character Pool) is intentionally out of 
 This repo cannot be compiled in the cloud — Firaxis’s SDK is Windows-only. You build locally once, then AML loads the packed mod forever after.
 
 ## One-time SDK setup
+
+Follow **XCOM 2 SDK First Time Setup** on the wiki above. Short version:
 
 1. In Steam, install **XCOM 2 Development Tools** (same library as XCOM 2).
 2. Launch **ModBuddy** from the SDK (not the game).
