@@ -166,10 +166,17 @@ static function bool WriteSoldierScript(XComGameState_Unit Unit)
 	OpenName = class'CSA_Settings'.static.GetOutputPathPrefix() $ FileStem;
 	QuotedName = BuildQuotedSoldierName(Unit);
 
-	Writer = new class'FileWriter';
+	// FileWriter is an Actor — must Spawn, not new.
+	if (`XWORLDINFO == none)
+	{
+		class'CSA_Settings'.static.LogMsg("No WorldInfo; cannot Spawn FileWriter for" @ FileStem);
+		return false;
+	}
+
+	Writer = `XWORLDINFO.Spawn(class'FileWriter');
 	if (Writer == none)
 	{
-		class'CSA_Settings'.static.LogMsg("Failed to create FileWriter for" @ FileStem);
+		class'CSA_Settings'.static.LogMsg("Failed to Spawn FileWriter for" @ FileStem);
 		return false;
 	}
 
@@ -177,6 +184,7 @@ static function bool WriteSoldierScript(XComGameState_Unit Unit)
 	if (!Writer.OpenFile(OpenName, FWFT_Log, "txt", false, false))
 	{
 		class'CSA_Settings'.static.LogMsg("OpenFile failed for" @ OpenName $ ".txt - check OutputPathPrefix in XComCampaignStatArchive.ini");
+		Writer.Destroy();
 		return false;
 	}
 
@@ -203,6 +211,7 @@ static function bool WriteSoldierScript(XComGameState_Unit Unit)
 	}
 
 	Writer.CloseFile();
+	Writer.Destroy();
 	class'CSA_Settings'.static.LogMsg("Wrote exec script for" @ QuotedName @ "->" @ OpenName $ ".txt");
 	return true;
 }
