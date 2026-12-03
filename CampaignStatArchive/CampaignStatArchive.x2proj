@@ -55,4 +55,6 @@
       <SubType>Content</SubType>
     </Content>
   </ItemGroup>
+  <!-- Required by ModBuddy; without this, Build often dies with a vague VS unexpected error. -->
+  <Import Project="$(MSBuildLocalExtensionPath)\XCOM2.targets" />
 </Project>
