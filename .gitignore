@@ -1,0 +1,20 @@
+# ModBuddy / Visual Studio
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+.vs/
+bin/
+obj/
+
+# Unreal / SDK build leftovers
+**/Src/*/Script/
+**/Src/*/Classes/*.uci
+*.u
+*.upk
+*.ung
+
+# OS junk
+Thumbs.db
+Desktop.ini
+.DS_Store

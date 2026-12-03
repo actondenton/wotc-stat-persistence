@@ -1,0 +1,13 @@
+setsoldierstat eStat_HP 10 "Template" 1
+setsoldierstat eStat_Mobility 12 "Template" 1
+setsoldierstat eStat_Offense 75 "Template" 1
+setsoldierstat eStat_Will 36 "Template" 1
+setsoldierstat eStat_ArmorMitigation 0 "Template" 1
+setsoldierstat eStat_Dodge 15 "Template" 1
+setsoldierstat eStat_Hacking 5 "Template" 1
+
+setsoldierstat eStat_PsiOffense 125 "Template" 1
+setsoldierstat eStat_CritChance 10 "Template" 1
+setsoldierstat eStat_Defense 10 "Template" 1
+
+rebuildselectedsoldiersclass N7_Biotic 2
