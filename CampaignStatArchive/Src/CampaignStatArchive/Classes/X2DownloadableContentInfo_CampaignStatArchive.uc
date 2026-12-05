@@ -16,5 +16,15 @@ static event InstallNewCampaign(XComGameState StartState)
 
 static event OnLoadedSavedGameToStrategy()
 {
-	class'CSA_Settings'.static.LogMsg("Strategy load complete. Rank-up archiving is active for character-pool soldiers.");
+	local string Prefix;
+
+	Prefix = class'CSA_Settings'.static.GetOutputPathPrefix();
+	if (Prefix == "")
+	{
+		class'CSA_Settings'.static.LogMsg("Strategy load complete. Rank-up archives write to XComGame\\Logs\\ (copy into Binaries for exec).");
+	}
+	else
+	{
+		class'CSA_Settings'.static.LogMsg("Strategy load complete. Rank-up archives use OutputPathPrefix=\"" $ Prefix $ "\" (Logs fallback if OpenFile fails).");
+	}
 }

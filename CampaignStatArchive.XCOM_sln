@@ -1,18 +1,18 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
-# XCOM ModBuddy Solution File
+# XCOM ModBuddy Solution File, Format Version 11.00
 VisualStudioVersion = 12.0.21005.1
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{15784973-85CB-4F16-8111-7C6DA76F467D}") = "CampaignStatArchive", "CampaignStatArchive\CampaignStatArchive.x2proj", "{1952FFC1-3D12-4980-9674-151F3F5FD520}"
+Project("{5DAE07AF-E217-45C1-8DE7-FF99D6011E8A}") = "CampaignStatArchive", "CampaignStatArchive\CampaignStatArchive.x2proj", "{1952FFC1-3D12-4980-9674-151F3F5FD520}"
 EndProject
 Global
-        GlobalSection(SolutionConfigurationPlatforms) = preSolution
-                Default|x86 = Default|x86
-        EndGlobalSection
-        GlobalSection(ProjectConfigurationPlatforms) = postSolution
-                {1952FFC1-3D12-4980-9674-151F3F5FD520}.Default|x86.ActiveCfg = Default|x86
-                {1952FFC1-3D12-4980-9674-151F3F5FD520}.Default|x86.Build.0 = Default|x86
-        EndGlobalSection
-        GlobalSection(SolutionProperties) = preSolution
-                HideSolutionNode = FALSE
-        EndGlobalSection
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|XCOM 2 = Default|XCOM 2
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1952FFC1-3D12-4980-9674-151F3F5FD520}.Default|XCOM 2.ActiveCfg = Default|XCOM 2
+		{1952FFC1-3D12-4980-9674-151F3F5FD520}.Default|XCOM 2.Build.0 = Default|XCOM 2
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
 EndGlobal

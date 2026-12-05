@@ -148,14 +148,32 @@ static function WriteStatLine(FileWriter Writer, ECharStatType StatType, name St
 	Writer.Logf(BuildSetSoldierStatLine(StatConsoleName, int(Unit.GetBaseStat(StatType)), QuotedName));
 }
 
+/// Attempt OpenFile. FileWriter FWFT_Log roots under XComGame\Logs\; relative
+/// prefixes with `..` are often rejected by the native writer, so callers may
+/// fall back to a bare stem (Logs only).
+static function bool TryOpenSoldierFile(out FileWriter Writer, string OpenName)
+{
+	if (Writer == none)
+	{
+		return false;
+	}
+
+	// bUnique=false overwrites an existing file with the same stem.
+	return Writer.OpenFile(OpenName, FWFT_Log, "txt", false, false);
+}
+
 /// Write / overwrite the soldier's exec script. Returns true on success.
+/// Default OutputPathPrefix is empty → file lands in Logs. Custom prefixes that
+/// OpenFile rejects (e.g. leftover ..\..\Binaries\) auto-fall back to Logs.
 static function bool WriteSoldierScript(XComGameState_Unit Unit)
 {
 	local FileWriter Writer;
 	local string FileStem;
+	local string PathPrefix;
 	local string OpenName;
 	local string QuotedName;
 	local string ClassLine;
+	local bool bUsedFallback;
 
 	if (Unit == none)
 	{
@@ -163,8 +181,10 @@ static function bool WriteSoldierScript(XComGameState_Unit Unit)
 	}
 
 	FileStem = BuildFileStem(Unit);
-	OpenName = class'CSA_Settings'.static.GetOutputPathPrefix() $ FileStem;
+	PathPrefix = class'CSA_Settings'.static.GetOutputPathPrefix();
+	OpenName = PathPrefix $ FileStem;
 	QuotedName = BuildQuotedSoldierName(Unit);
+	bUsedFallback = false;
 
 	// FileWriter is an Actor — must Spawn, not new.
 	if (`XWORLDINFO == none)
@@ -180,12 +200,33 @@ static function bool WriteSoldierScript(XComGameState_Unit Unit)
 		return false;
 	}
 
-	// Open under Logs, then relative-prefix into Binaries. Overwrite existing file.
-	if (!Writer.OpenFile(OpenName, FWFT_Log, "txt", false, false))
+	if (!TryOpenSoldierFile(Writer, OpenName))
 	{
-		class'CSA_Settings'.static.LogMsg("OpenFile failed for" @ OpenName $ ".txt - check OutputPathPrefix in XComCampaignStatArchive.ini");
-		Writer.Destroy();
-		return false;
+		if (PathPrefix != "")
+		{
+			class'CSA_Settings'.static.LogMsg("OpenFile failed for" @ OpenName $ ".txt (prefix rejected or unwritable). Falling back to Logs\\" $ FileStem $ ".txt");
+			OpenName = FileStem;
+			bUsedFallback = true;
+
+			// Fresh writer after a failed open — safer than reuse if ArchivePtr is dirty.
+			Writer.Destroy();
+			Writer = `XWORLDINFO.Spawn(class'FileWriter');
+			if (Writer == none || !TryOpenSoldierFile(Writer, OpenName))
+			{
+				class'CSA_Settings'.static.LogMsg("OpenFile failed for Logs\\" $ FileStem $ ".txt after fallback");
+				if (Writer != none)
+				{
+					Writer.Destroy();
+				}
+				return false;
+			}
+		}
+		else
+		{
+			class'CSA_Settings'.static.LogMsg("OpenFile failed for Logs\\" $ FileStem $ ".txt");
+			Writer.Destroy();
+			return false;
+		}
 	}
 
 	WriteStatLine(Writer, eStat_HP, 'eStat_HP', Unit, QuotedName);
@@ -212,7 +253,20 @@ static function bool WriteSoldierScript(XComGameState_Unit Unit)
 
 	Writer.CloseFile();
 	Writer.Destroy();
-	class'CSA_Settings'.static.LogMsg("Wrote exec script for" @ QuotedName @ "->" @ OpenName $ ".txt");
+
+	if (bUsedFallback)
+	{
+		class'CSA_Settings'.static.LogMsg("Wrote exec script for" @ QuotedName @ "-> Logs\\" $ OpenName $ ".txt (copy into Binaries for exec)");
+	}
+	else if (PathPrefix == "")
+	{
+		class'CSA_Settings'.static.LogMsg("Wrote exec script for" @ QuotedName @ "-> Logs\\" $ OpenName $ ".txt (copy into Binaries for exec)");
+	}
+	else
+	{
+		class'CSA_Settings'.static.LogMsg("Wrote exec script for" @ QuotedName @ "->" @ OpenName $ ".txt");
+	}
+
 	return true;
 }
 
