@@ -89,38 +89,40 @@ Follow **XCOM 2 SDK First Time Setup** on the wiki above. Short version:
 
 ## Where the `.txt` files go
 
-`exec` looks under the WOTC **Binaries** folder, commonly:
+`FileWriter` (`FWFT_Log`) can only open under the game **Logs** folder:
 
 ```text
-Documents\My Games\XCOM 2 War of the Chosen\Binaries\
+Documents\My Games\XCOM2 War of the Chosen\XComGame\Logs\First_Last.txt
 ```
 
-The mod opens files via the engine `Logs` directory, then uses a relative prefix (`..\Binaries\` by default) so the finished scripts land next to your existing exec files.
-
-Configure that in:
+`exec` looks under the sibling **Binaries** folder:
 
 ```text
-CampaignStatArchive\Config\XComCampaignStatArchive.ini
+Documents\My Games\XCOM2 War of the Chosen\Binaries\First_Last.txt
 ```
+
+**Default:** `OutputPathPrefix` is empty, so archives land in `Logs`. After a promote, copy `First_Last.txt` into `Binaries` (same place as your hand-written exec scripts), then run `exec First_Last.txt`.
+
+Relative escapes such as `..\..\Binaries\` usually fail (`OpenFile` rejects `..`). If a custom prefix fails, the mod auto-falls back to `Logs` and logs a clear `ScriptLog` line — no Documents INI wipe required.
 
 ```ini
 [CampaignStatArchive.CSA_Settings]
 bEnabled=true
 bOnlyCharacterPoolSoldiers=true
 bIncludeClassRebuildLine=true
-OutputPathPrefix=..\Binaries\
+OutputPathPrefix=
 bDebugLogging=true
 ```
 
-If a write fails, set `OutputPathPrefix=` (empty) so files appear under `...\Logs\`, then copy them into `Binaries` once to confirm. Check `Launch.log` / the `-log` window for lines starting with `CampaignStatArchive:`.
+Check `Launch.log` / the `-log` window for lines starting with `CampaignStatArchive:`.
 
 ## How to test
 
 1. Put a soldier in your **Character Pool** (or use one already there).
 2. Start or load a campaign and get that soldier into the barracks.
 3. Promote them one rank (Armory / after-action).
-4. Check `Binaries` for `First_Last.txt`.
-5. Open the file — values should match the **base** half of the UI’s `base+item` display, and the last line should rebuild their live class/rank.
+4. Check `XComGame\Logs\` for `First_Last.txt` — there should be **no** `OpenFile failed` line in `Launch.log`.
+5. Copy that file into `Binaries\`, open it — values should match the **base** half of the UI’s `base+item` display, and the last line should rebuild their live class/rank.
 6. In a **new** campaign (or after recruiting a fresh copy), select the soldier and run:
 
    ```text

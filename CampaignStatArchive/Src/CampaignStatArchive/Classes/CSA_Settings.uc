@@ -32,6 +32,9 @@ static function bool DebugLogging()
 
 static function string GetOutputPathPrefix()
 {
+	// Empty (default) → FileWriter FWFT_Log writes into XComGame\Logs\.
+	// Custom relative prefixes like ..\..\Binaries\ often fail OpenFile; the
+	// exporter falls back to Logs automatically.
 	return default.OutputPathPrefix;
 }
 
@@ -43,11 +46,5 @@ static function LogMsg(string Message)
 	}
 }
 
-defaultproperties
-{
-	bEnabled=true
-	bOnlyCharacterPoolSoldiers=true
-	bIncludeClassRebuildLine=true
-	bDebugLogging=true
-	OutputPathPrefix="..\\Binaries\\"
-}
+// Config defaults live in Config/XComCampaignStatArchive.ini only.
+// Do not mirror config vars here — defaultproperties can fight INI merges.
